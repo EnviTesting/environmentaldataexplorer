@@ -1,0 +1,6 @@
+unit_id,unit_name,unit_symbol,unit_family,display_format,display_as_percentage,raw_comparison_family,notes
+cubic_metres,cubic metres,m³,volume,"#,##0",No,volume,
+hectares,hectares,ha,area,"#,##0.0",No,area,
+millimetres,millimetres,mm,rainfall,"#,##0.0",No,rainfall,
+people,people,people,population,"#,##0",No,population,
+percentage,percentage,%,percentage,0.0%,Yes,percentage,"Percentages are stored as decimals where applicable (e.g., 0.89 displays as 89%)."

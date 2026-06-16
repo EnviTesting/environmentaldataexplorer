@@ -1,0 +1,4 @@
+report_id,reported_in,report_year,report_title,report_section,report_page,table_or_figure,publication_date,report_url,provided_to_ema_on,reporting_note
+ar_series_tbc,EMA Annual Report series,,EMA Annual Report - exact edition to be confirmed,,,,,,,"Placeholder used for demo data until exact Annual Report year, section, page, table/figure and data receipt date are added."
+ar_2024_tbc,EMA Annual Report 2024,2024,EMA Annual Report 2024,,,,,,,Use this once observations are traced to the 2024 report.
+ar_2025_tbc,EMA Annual Report 2025,2025,EMA Annual Report 2025,,,,,,,Use this once observations are traced to the 2025 report.

@@ -1,0 +1,4 @@
+issue_id,sheet,record_id,severity,issue_type,description,recommended_action,status
+qa_001,Observations,obs_0013,High,Malformed numeric value,"Value ' 73,279.106.17' could not be safely parsed as a number.",Confirm original Annual Report/source value before charting. Candidate numeric value is provided only for review.,Open
+qa_002,Reports,ar_series_tbc,Medium,Annual Report provenance missing,Exact Annual Report year/section/page/table/figure/date provided are placeholders.,Add report-level provenance once the Annual Report evidence is traced.,Open
+qa_003,Indicators,desalinated_water_volume,Medium,Indicator name normalization,Original workbook had 'by' and 'via' desalination wording variants. These were normalized to one indicator_id.,Confirm canonical naming before public release.,Open
