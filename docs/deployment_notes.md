@@ -1,30 +1,37 @@
 # Deployment Notes
 
-This website is a static GitHub Pages package.
+This package is a static site designed for GitHub Pages.
 
-## Required root files
-- `index.html`
-- `.nojekyll`
-- `assets/css/styles.css`
-- `assets/js/app.js`
-- `data/workbook_data.json`
+## Best structure
 
-## Dependencies
-The website uses Chart.js from CDN:
+```
+/
+├── index.html
+├── README.md
+├── .nojekyll
+├── data/
+│   ├── environmental_data.json
+│   └── environmental_data.csv
+├── assets/
+│   ├── css/styles.css
+│   └── js/app.js
+├── source_data/
+│   └── Data.xlsx
+└── docs/
+    └── data_dictionary.md
+```
 
-`https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js`
+## Public vs internal use
 
-If the site is used in a restricted/offline setting, download Chart.js and reference it locally.
+This prototype separates views by interface mode rather than authentication.
 
-## Updating the data
-1. Update the structured workbook.
-2. Regenerate the JSON and CSV files.
-3. Replace the files in the `data/` folder.
-4. Replace the workbook in `source_data/`.
-5. Commit and push to GitHub.
+For real EMA deployment, recommended next steps are:
 
-## Known prototype limitations
-- Exact Annual Report page/section references still need to be filled in.
-- SVG export is implemented for the selected single-indicator line chart.
-- Boxplot is rendered as an internal SVG summary rather than a Chart.js plugin.
-- Statistical interpretation is rule-guided but not a substitute for expert review.
+1. Public GitHub Pages / web version for approved indicators.
+2. Internal authenticated version using SharePoint, Power BI, Supabase, CKAN, or a lightweight internal web server.
+3. Controlled data publishing workflow with review status fields.
+4. Data provenance, metadata, and revision logs for ISO-aligned knowledge management.
+
+## Privacy note
+
+Do not publish restricted, draft, personal, or internal-only datasets to a public GitHub repository.

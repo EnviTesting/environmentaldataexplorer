@@ -1,81 +1,26 @@
-# Data Dictionary — Structured Workbook Model
+# Data Dictionary
 
-## Observations
-One row per reported value. This table powers charts and filtered exports.
+| Field | Meaning |
+|---|---|
+| `year` | Reported year or reference year. |
+| `indicator` | Name of the environmental indicator. |
+| `value` | Numeric reported value used for charting and statistics. |
+| `unit` | Unit of measurement. |
+| `source` | Named data source or source agency. |
+| `nep_alignment` | National Environmental Policy 2018 alignment category. |
+| `thematic_area` | Thematic grouping for filtering and knowledge management. |
+| `hex` | Colour hex code supplied in the workbook and used in the dashboard. |
 
-Key fields:
-- `observation_id`
-- `indicator_id`
-- `data_year`
-- `raw_value`
-- `value_numeric`
-- `value_type`
-- `unit_id`
-- `source_id`
-- `report_id`
-- `geography_id`
-- `qa_status`
-- `source_note`
-- `base_hex`
+## QA/QC expectations for future data
 
-## Indicators
-One row per canonical indicator. This powers the indicator catalogue and chart behaviour.
+For clean public-facing annual reporting, each row should have:
 
-Key fields:
-- `indicator_id`
-- `indicator_name`
-- `short_name`
-- `theme_id`
-- `theme_name`
-- `nep_alignment`
-- `measurement_type`
-- `unit_id`
-- `unit_symbol`
-- `source_provider`
-- `first_year`
-- `latest_year`
-- `usable_record_count`
-- `coverage_class`
-- `analysis_strength`
-- `default_chart`
-- `base_hex`
-- `render_hex`
+- a valid year
+- a non-empty indicator name
+- a numeric value
+- a unit
+- a source
+- a thematic area
+- a valid six-digit colour hex code
 
-## Themes
-Theme-level knowledge hub information.
-
-Key fields:
-- `theme_id`
-- `theme_name`
-- `nep_alignment`
-- `indicator_count`
-- `observation_count`
-- `coverage_profile`
-- `public_summary`
-- `internal_note`
-- `theme_hex`
-
-## Compatibility Rules
-Rules that rank recommended comparisons.
-
-Key fields:
-- `primary_indicator_id`
-- `recommended_indicator_id`
-- `compatibility_score`
-- `relationship_class`
-- `recommended_chart_mode`
-- `raw_comparison_allowed`
-- `overlap_year_count`
-- `auto_reasons`
-- `warnings`
-- `public_note`
-- `internal_note`
-
-## Coverage classes
-Coverage is based on observed usable reporting years, not only first-to-latest span.
-
-- Long-term series: 30+ usable observations
-- Medium-term series: 10–29 usable observations
-- Short series: 5–9 usable observations
-- Limited series: 3–4 usable observations
-- Newly reported: 1–2 usable observations
+For trend analysis, keep units consistent across years for the same indicator.

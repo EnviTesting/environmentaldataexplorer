@@ -3,22 +3,19 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>EMA Environmental Data Explorer v0.2</title>
-  <meta name="description" content="GitHub Pages prototype for an EMA Annual Report environmental data explorer using a structured workbook data model." />
+  <title>EMA Environmental Data Explorer</title>
+  <meta name="description" content="GitHub Pages static prototype for an environmental data explorer using EMA Annual Report demo data." />
   <link rel="stylesheet" href="assets/css/styles.css" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"></script>
 </head>
-<body class="public simple">
+<body>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
-    <div class="brand-lockup">
-      <div class="mark" aria-hidden="true">E</div>
-      <div>
-        <p class="eyebrow">Environmental Data Explorer · GitHub Pages prototype</p>
-        <h1>EMA Annual Report Data Explorer</h1>
-        <p class="lede">A structured public and internal knowledge tool for environmental indicators, charting, provenance, QA/QC, and guided comparison.</p>
-      </div>
+    <div>
+      <p class="eyebrow">Environmental Data Explorer</p>
+      <h1>EMA Annual Report Data Prototype</h1>
+      <p class="lede">A public-facing and internal-staff interactive data system for environmental indicators, trend exploration, knowledge management, and QA/QC review.</p>
     </div>
     <div class="mode-panel" aria-label="Mode controls">
       <label>
@@ -28,44 +25,38 @@
           <option value="internal">Internal staff mode</option>
         </select>
       </label>
-      <label class="switch">
+      <label class="toggle">
         <input id="advancedToggle" type="checkbox" />
-        <span>Advanced tools</span>
+        <span>Advanced analysis</span>
       </label>
     </div>
   </header>
 
   <main id="main">
-    <section class="status-strip" aria-label="Dataset summary">
-      <div class="status-card"><span id="recordCount">—</span><small>observations</small></div>
-      <div class="status-card"><span id="indicatorCount">—</span><small>canonical indicators</small></div>
+    <section class="status-strip" id="statusStrip">
+      <div class="status-card"><span id="recordCount">—</span><small>records</small></div>
+      <div class="status-card"><span id="indicatorCount">—</span><small>indicators</small></div>
       <div class="status-card"><span id="themeCount">—</span><small>themes</small></div>
-      <div class="status-card"><span id="latestYear">—</span><small>latest reporting year</small></div>
-      <div class="status-card wide"><span id="coverageMix">—</span><small>coverage profile</small></div>
+      <div class="status-card"><span id="yearRange">—</span><small>year range</small></div>
     </section>
-    <p class="span-note" id="spanNote">Full record span is loaded from the workbook; coverage varies by indicator.</p>
 
     <nav class="tabs" aria-label="Dashboard pages">
       <button class="tab active" data-page="overview">Overview</button>
       <button class="tab" data-page="explorer">Indicator Explorer</button>
       <button class="tab" data-page="compare">Compare</button>
-      <button class="tab" data-page="knowledge">Knowledge Hub</button>
+      <button class="tab advanced-only" data-page="advanced">Advanced Analysis</button>
+      <button class="tab" data-page="knowledge">Knowledge Library</button>
       <button class="tab internal-only" data-page="qaqc">QA/QC</button>
       <button class="tab" data-page="methods">Method Notes</button>
     </nav>
 
-    <section class="toolbar" aria-label="Filtering and comparison controls">
-      <div class="mode-toggle" role="group" aria-label="Single or comparison mode">
-        <button id="singleModeBtn" class="seg active" type="button">Single indicator</button>
-        <button id="compareModeBtn" class="seg" type="button">Compare indicators</button>
-      </div>
-
+    <section class="toolbar">
       <div class="control-grid">
         <label>Thematic area
           <select id="themeFilter"><option value="all">All themes</option></select>
         </label>
-        <label id="indicatorLabel">Indicator
-          <select id="indicatorFilter"></select>
+        <label>Indicator
+          <select id="indicatorFilter"><option value="all">All indicators</option></select>
         </label>
         <label>Start year
           <input id="startYear" type="number" />
@@ -77,112 +68,72 @@
           <input id="searchBox" type="search" placeholder="Search indicator, source, NEP..." />
         </label>
       </div>
-
-      <div id="compareToolbar" class="compare-toolbar hidden">
-        <div>
-          <p class="eyebrow">Comparison basket</p>
-          <div id="comparisonBasket" class="chip-row"></div>
-        </div>
-        <label>Comparison method
-          <select id="comparisonMethod">
-            <option value="auto">Auto recommendation</option>
-            <option value="raw">Raw values</option>
-            <option value="indexed">Indexed to first year = 100</option>
-            <option value="percent_change">Percentage change from first year</option>
-            <option value="small_multiples">Small multiples</option>
-          </select>
-        </label>
-      </div>
-
       <div class="actions">
-        <button id="resetFilters" class="secondary" type="button">Reset filters</button>
-        <button id="downloadFiltered" type="button">Download current CSV</button>
+        <button id="resetFilters" class="secondary">Reset filters</button>
+        <button id="downloadFiltered">Download filtered CSV</button>
       </div>
     </section>
 
     <section id="overview" class="page active">
-      <div class="grid insight-grid">
+      <div class="grid two">
         <article class="panel">
           <div class="panel-heading">
             <div>
-              <p class="eyebrow" id="trendEyebrow">Public preview</p>
-              <h2 id="trendHeading">Indicator trend</h2>
-              <p class="panel-subtitle" id="trendSubtitle">Select an indicator or enable compare mode.</p>
+              <p class="eyebrow">Public preview</p>
+              <h2>Indicator trend</h2>
             </div>
-            <span id="selectedIndicatorPill" class="pill">—</span>
+            <span id="selectedIndicatorPill" class="pill">All indicators</span>
           </div>
           <div class="chart-wrap large"><canvas id="trendChart"></canvas></div>
-          <div id="smallMultiples" class="small-multiples hidden"></div>
-          <div class="chart-actions">
-            <button id="exportTrendPng" class="secondary" type="button">Export chart PNG</button>
-            <button id="exportTrendSvg" class="secondary" type="button">Export chart SVG</button>
-            <button id="exportChartConfig" class="secondary" type="button">Export chart config JSON</button>
-          </div>
         </article>
 
-        <aside class="panel insight-panel">
+        <article class="panel">
           <div class="panel-heading">
             <div>
-              <p class="eyebrow" id="insightEyebrow">Context-aware</p>
-              <h2 id="insightHeading">Insight Panel</h2>
+              <p class="eyebrow">Portfolio view</p>
+              <h2>Thematic distribution</h2>
             </div>
-            <label class="compact-label">Panel content
-              <select id="insightMode">
-                <option value="auto">Auto</option>
-                <option value="portfolio">Portfolio distribution</option>
-                <option value="histogram">Histogram</option>
-                <option value="boxplot">Boxplot</option>
-                <option value="yoy">Year-on-year change</option>
-                <option value="stats">Statistics</option>
-                <option value="metadata">Metadata</option>
-              </select>
-            </label>
           </div>
-          <div id="insightText" class="insight-text"></div>
-          <div class="chart-wrap compact"><canvas id="insightChart"></canvas></div>
-          <div id="boxplotTarget" class="boxplot-target"></div>
-          <div id="insightStats" class="stats-grid compact-stats"></div>
-        </aside>
+          <div class="chart-wrap"><canvas id="themeChart"></canvas></div>
+        </article>
       </div>
 
       <div class="grid three">
         <article class="panel highlight">
-          <h3>Guided by coverage strength</h3>
-          <p>The dashboard classifies indicators by observed reporting years, so sparse historical datasets do not appear as continuous long-term series.</p>
+          <h3>What the public gets</h3>
+          <p>Simple environmental trends, source labels, units, and Annual Report context without overwhelming statistical interpretation.</p>
         </article>
         <article class="panel highlight">
-          <h3>Comparison with guardrails</h3>
-          <p>Compatibility rules recommend strong, contextual, or cautionary comparisons and steer users toward raw, indexed, or small-multiple views.</p>
+          <h3>What internal staff get</h3>
+          <p>QA/QC checks, annotations, unit consistency review, source coverage, and advanced statistical summaries.</p>
         </article>
         <article class="panel highlight">
-          <h3>Evidence and provenance</h3>
-          <p>Source providers are separated from Annual Report usage, making the system more useful for traceability and QA/QC.</p>
+          <h3>Knowledge management layer</h3>
+          <p>Indicators are grouped by theme, NEP alignment, source, and metadata so reporting can become easier to update and audit.</p>
         </article>
       </div>
     </section>
 
     <section id="explorer" class="page">
-      <div class="grid explorer-grid">
+      <div class="grid two">
         <article class="panel">
           <div class="panel-heading">
             <div>
-              <p class="eyebrow">Indicator Explorer</p>
-              <h2>Indicator catalogue</h2>
-              <p class="panel-subtitle">Select an indicator to open its workspace. Raw records are hidden until requested.</p>
+              <p class="eyebrow">Indicator explorer</p>
+              <h2>Filtered records</h2>
             </div>
-            <span id="catalogueCount" class="pill">— indicators</span>
+            <span id="filteredCount" class="pill">— rows</span>
           </div>
-          <div class="table-wrap catalogue-wrap">
-            <table id="indicatorCatalogue">
+          <div class="table-wrap">
+            <table id="recordsTable">
               <thead>
                 <tr>
+                  <th>Year</th>
                   <th>Indicator</th>
-                  <th>Theme</th>
+                  <th>Value</th>
                   <th>Unit</th>
-                  <th>Observed years</th>
-                  <th>Coverage</th>
+                  <th>Theme</th>
                   <th>Source</th>
-                  <th></th>
                 </tr>
               </thead>
               <tbody></tbody>
@@ -190,155 +141,112 @@
           </div>
         </article>
 
-        <article class="panel workspace-panel">
+        <article class="panel">
           <div class="panel-heading">
             <div>
-              <p class="eyebrow">Indicator workspace</p>
-              <h2 id="workspaceTitle">Select an indicator</h2>
-              <p class="panel-subtitle" id="workspaceSubtitle">Profile, trend chart, optional analysis, records preview, and export.</p>
+              <p class="eyebrow">Preview</p>
+              <h2>Value by year</h2>
             </div>
-            <span id="workspaceCoverage" class="pill">—</span>
           </div>
-
-          <div id="indicatorProfile" class="profile-grid"></div>
+          <div class="chart-wrap"><canvas id="barChart"></canvas></div>
           <div id="quickStats" class="stats-grid"></div>
-
-          <details class="drawer" open>
-            <summary>Main chart</summary>
-            <div class="chart-wrap"><canvas id="workspaceChart"></canvas></div>
-          </details>
-
-          <details class="drawer">
-            <summary>Chart settings and session export</summary>
-            <div class="settings-grid">
-              <label>Chart type
-                <select id="chartType">
-                  <option value="line">Line</option>
-                  <option value="bar">Bar</option>
-                  <option value="area">Area</option>
-                </select>
-              </label>
-              <label>Chart title
-                <input id="chartTitleInput" type="text" />
-              </label>
-              <label>Subtitle
-                <input id="chartSubtitleInput" type="text" />
-              </label>
-              <label>Font size
-                <input id="chartFontSize" type="number" min="9" max="22" value="12" />
-              </label>
-              <label class="switch"><input id="showLegend" type="checkbox" /> <span>Show legend</span></label>
-              <label class="switch"><input id="showPoints" type="checkbox" checked /> <span>Show points</span></label>
-              <label class="switch"><input id="highContrastMode" type="checkbox" checked /> <span>Auto-adjust colours for readability</span></label>
-            </div>
-            <div class="chart-actions">
-              <button id="exportWorkspacePng" class="secondary" type="button">Export workspace chart PNG</button>
-              <button id="exportWorkspaceSvg" class="secondary" type="button">Export workspace chart SVG</button>
-              <button id="downloadIndicatorStats" class="secondary" type="button">Download stats CSV</button>
-            </div>
-          </details>
-
-          <details class="drawer advanced-drawer">
-            <summary>Advanced statistical tools</summary>
-            <p class="muted">These tools render only when selected. Use coverage strength and method notes before making statistical claims.</p>
-            <div class="settings-grid">
-              <label class="switch"><input id="overlayMean" type="checkbox" /> <span>Mean line</span></label>
-              <label class="switch"><input id="overlayMedian" type="checkbox" /> <span>Median line</span></label>
-              <label class="switch"><input id="overlayMovingAverage" type="checkbox" /> <span>3-year moving average</span></label>
-              <label class="switch"><input id="overlayStdBand" type="checkbox" /> <span>±1 standard deviation band</span></label>
-              <label class="switch"><input id="showOutliers" type="checkbox" /> <span>Outlier markers</span></label>
-            </div>
-            <div class="grid two">
-              <div class="mini-stat-panel">
-                <h3>Histogram</h3>
-                <div class="chart-wrap mini"><canvas id="histogramChart"></canvas></div>
-              </div>
-              <div class="mini-stat-panel">
-                <h3>Boxplot / quartile summary</h3>
-                <div id="advancedBoxplotTarget" class="boxplot-target"></div>
-              </div>
-            </div>
-          </details>
-
-          <details class="drawer">
-            <summary>Preview records and provenance</summary>
-            <div class="drawer-actions">
-              <button id="downloadIndicatorRows" class="secondary" type="button">Download selected records CSV</button>
-              <button id="copySourceNote" class="secondary" type="button">Copy source note</button>
-            </div>
-            <div class="table-wrap">
-              <table id="recordsTable">
-                <thead>
-                  <tr>
-                    <th>Year</th>
-                    <th>Value</th>
-                    <th>Unit</th>
-                    <th>Source provider</th>
-                    <th>Reported in</th>
-                    <th>QA status</th>
-                  </tr>
-                </thead>
-                <tbody></tbody>
-              </table>
-            </div>
-          </details>
         </article>
       </div>
     </section>
 
     <section id="compare" class="page">
-      <div class="grid compare-grid">
-        <article class="panel">
-          <div class="panel-heading">
-            <div>
-              <p class="eyebrow">Compatibility rules</p>
-              <h2>Recommended comparisons</h2>
-              <p class="panel-subtitle">Recommendations are generated from the structured workbook's compatibility layer.</p>
-            </div>
+      <div class="panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Comparison</p>
+            <h2>Compare selected indicators</h2>
           </div>
-          <div id="recommendationList" class="recommendation-list"></div>
-        </article>
+          <button id="selectTopIndicators" class="secondary">Auto-select first 4 indicators</button>
+        </div>
+        <div class="compare-list" id="compareCheckboxes"></div>
+        <div class="chart-wrap large"><canvas id="compareChart"></canvas></div>
+      </div>
+    </section>
 
+    <section id="advanced" class="page">
+      <div class="grid two">
         <article class="panel">
           <div class="panel-heading">
             <div>
-              <p class="eyebrow">Comparison workspace</p>
-              <h2 id="compareTitle">Select comparison datasets</h2>
-              <p class="panel-subtitle" id="compareSubtitle">Use raw comparison only when units and overlap support it.</p>
+              <p class="eyebrow">Advanced analysis</p>
+              <h2>Statistical profile</h2>
             </div>
           </div>
-          <div id="comparisonWarnings" class="note-list"></div>
-          <div class="chart-wrap large"><canvas id="compareChart"></canvas></div>
-          <div id="compareSmallMultiples" class="small-multiples hidden"></div>
           <div class="table-wrap">
-            <table id="compatibilityTable">
+            <table id="statsTable">
               <thead>
                 <tr>
-                  <th>Dataset</th>
-                  <th>Score</th>
-                  <th>Class</th>
-                  <th>Recommended mode</th>
-                  <th>Overlap</th>
-                  <th>Warnings</th>
+                  <th>Indicator</th>
+                  <th>n</th>
+                  <th>Mean</th>
+                  <th>Median</th>
+                  <th>Std. dev.</th>
+                  <th>Variance</th>
+                  <th>Skewness</th>
+                  <th>Min</th>
+                  <th>Max</th>
+                  <th>Unit</th>
                 </tr>
               </thead>
               <tbody></tbody>
             </table>
           </div>
         </article>
+
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Screening</p>
+              <h2>Z-score and year-on-year signals</h2>
+            </div>
+          </div>
+          <div class="chart-wrap"><canvas id="zChart"></canvas></div>
+          <div id="advancedNotes" class="note-list"></div>
+        </article>
       </div>
     </section>
 
     <section id="knowledge" class="page">
-      <div class="panel">
-        <div class="panel-heading">
-          <div>
-            <p class="eyebrow">Environmental Knowledge Hub</p>
-            <h2>Theme dossiers</h2>
-            <p class="panel-subtitle">Theme cards now act as entry points into evidence, data strength, NEP alignment, and reporting gaps.</p>
+      <div class="grid two">
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Knowledge management</p>
+              <h2>Theme cards</h2>
+            </div>
           </div>
-        </div>
-        <div id="themeDossiers" class="theme-dossiers"></div>
+          <div id="themeCards" class="card-grid"></div>
+        </article>
+
+        <article class="panel internal-module">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Internal notes</p>
+              <h2>Reviewer annotation</h2>
+            </div>
+          </div>
+          <label>Annotation type
+            <select id="noteType">
+              <option>Data issue</option>
+              <option>Context note</option>
+              <option>Source follow-up</option>
+              <option>Annual Report narrative</option>
+            </select>
+          </label>
+          <label>Note
+            <textarea id="noteText" rows="5" placeholder="Add interpretation, caveats, reporting questions, or source follow-up here..."></textarea>
+          </label>
+          <div class="actions">
+            <button id="saveNote">Save note locally</button>
+            <button id="downloadNotes" class="secondary">Download notes CSV</button>
+          </div>
+          <div id="notesList" class="note-list"></div>
+        </article>
       </div>
     </section>
 
@@ -347,74 +255,45 @@
         <article class="panel">
           <div class="panel-heading">
             <div>
-              <p class="eyebrow">Data quality</p>
-              <h2>QA/QC issues</h2>
+              <p class="eyebrow">QA/QC</p>
+              <h2>Data quality checks</h2>
             </div>
-            <span id="qaCount" class="pill">— open</span>
           </div>
-          <div class="table-wrap">
-            <table id="qaTable">
-              <thead>
-                <tr>
-                  <th>Severity</th>
-                  <th>Type</th>
-                  <th>Record</th>
-                  <th>Description</th>
-                  <th>Action</th>
-                </tr>
-              </thead>
-              <tbody></tbody>
-            </table>
-          </div>
+          <div id="qualityCards" class="stats-grid"></div>
         </article>
+
         <article class="panel">
           <div class="panel-heading">
             <div>
-              <p class="eyebrow">Coverage review</p>
-              <h2>Indicator strength</h2>
+              <p class="eyebrow">Coverage</p>
+              <h2>Indicator-year coverage</h2>
             </div>
           </div>
-          <div id="coverageReview" class="note-list"></div>
+          <div class="chart-wrap"><canvas id="coverageChart"></canvas></div>
         </article>
       </div>
     </section>
 
     <section id="methods" class="page">
-      <div class="grid two">
-        <article class="panel">
-          <div class="panel-heading">
-            <div>
-              <p class="eyebrow">Method Notes</p>
-              <h2>Rules and limitations</h2>
-            </div>
-          </div>
-          <div id="methodNotes" class="method-notes"></div>
-        </article>
-        <article class="panel">
-          <div class="panel-heading">
-            <div>
-              <p class="eyebrow">Data model</p>
-              <h2>Workbook layers</h2>
-            </div>
-          </div>
-          <ol class="model-list">
-            <li><strong>Observations</strong> — one row per reported data point.</li>
-            <li><strong>Indicators</strong> — catalogue, coverage, chart defaults, source and theme metadata.</li>
-            <li><strong>Themes</strong> — NEP alignment and knowledge hub summaries.</li>
-            <li><strong>Sources</strong> — original data providers.</li>
-            <li><strong>Reports</strong> — Annual Report publication pathway and references.</li>
-            <li><strong>Compatibility Rules</strong> — comparison score, warning, and preferred chart mode.</li>
-          </ol>
-          <div class="download-stack">
-            <a class="button-link" href="source_data/EMA_Environmental_Data_Explorer_Structured_Workbook_v0_2.xlsx" download>Download structured workbook</a>
-            <a class="button-link secondary" href="data/workbook_data.json" download>Download JSON data package</a>
-          </div>
-        </article>
+      <div class="panel prose">
+        <p class="eyebrow">Method notes</p>
+        <h2>How this prototype should be used</h2>
+        <p>This static GitHub Pages version is intended for communication, demonstration, and light interactive review. It is suitable for approved public data and for showing how Annual Report data can become more reusable.</p>
+        <h3>Recommended production pattern</h3>
+        <p>Use a public approved dataset for the website and keep internal working files in a controlled EMA environment. The same structure can later support a database, authenticated staff review, source-document links, and quarterly reporting blocks.</p>
+        <h3>Statistical caveat</h3>
+        <p>Average, variance, standard deviation, and skewness are descriptive summaries. They do not by themselves prove environmental improvement or decline. Interpretation should consider monitoring method, coverage, regulatory changes, unit consistency, and source-data quality.</p>
       </div>
     </section>
   </main>
 
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <footer class="site-footer">
+    <span>Static GitHub Pages prototype</span>
+    <span>Data loaded from <code>data/environmental_data.json</code></span>
+  </footer>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
   <script src="assets/js/app.js"></script>
 </body>
 </html>

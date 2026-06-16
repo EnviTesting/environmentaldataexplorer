@@ -1,57 +1,75 @@
-# EMA Environmental Data Explorer — GitHub Pages Prototype v0.2
+# EMA Environmental Data Explorer — GitHub Pages Static Prototype
 
-This package updates the static website to use the structured workbook:
+This is a **GitHub upload-ready** static website prototype for an environmental data explorer based on the EMA Annual Report demo data provided in `source_data/Data.xlsx`.
 
-`source_data/EMA_Environmental_Data_Explorer_Structured_Workbook_v0_2.xlsx`
+It does **not** require Streamlit, Python, Node, databases, or server hosting. Upload the repository contents to GitHub and enable GitHub Pages.
 
-The site is designed for GitHub Pages and does not require Python, Streamlit, or a server.
+## What it includes
 
-## What changed in v0.2
+- Public / Internal staff mode switch
+- Simple / Advanced analysis mode switch
+- Tabbed pages:
+  - Overview
+  - Indicator Explorer
+  - Compare
+  - Advanced Analysis
+  - Knowledge Library
+  - QA/QC
+  - Method Notes
+- Interactive charts using Chart.js from a CDN
+- Data-driven colours from the workbook hex codes
+- Advanced statistics in the browser:
+  - mean
+  - median
+  - min / max / range
+  - variance
+  - standard deviation
+  - coefficient of variation
+  - skewness
+  - year-on-year change
+  - z-score screening
+- Local browser annotations for internal users
+- CSV export for filtered data and annotation notes
 
-- Uses the new structured workbook model rather than a single flat data sheet.
-- Loads layered static data from `data/workbook_data.json`.
-- Separates observations, indicators, themes, sources, reports, units, compatibility rules, chart presets, method notes, and QA/QC issues.
-- Starts with one selected indicator instead of all records/all indicators.
-- Replaces global year-range emphasis with latest reporting year and coverage profile.
-- Adds an indicator catalogue with coverage classes.
-- Adds an indicator workspace with profile, chart, stats, hidden record preview, and exports.
-- Adds compare mode in the main filter bar.
-- Adds compatibility recommendations and comparison safeguards.
-- Adds a context-aware insight panel.
-- Adds optional advanced statistical tools, including mean, median, moving average, standard deviation band, histogram, boxplot and year-on-year change.
-- Adds chart settings and per-session export controls.
-- Keeps source hex colours as defaults but adjusts chart colours for readability when needed.
-- Adds provenance fields separating source providers from the Annual Report reporting pathway.
+## Dataset snapshot
 
-## Deployment
+- Records: 104
+- Indicators: 16
+- Thematic areas: 4
+- Years: 1956–2025
 
-1. Create a new GitHub repository or open the existing repository.
-2. Upload the unzipped contents of this folder to the repository root.
+## GitHub upload instructions
+
+1. Create a new GitHub repository.
+2. Upload **all files and folders** from this package to the repository root.
 3. Go to **Settings → Pages**.
-4. Set **Source** to **Deploy from branch**.
-5. Select the `main` branch and `/root`.
-6. Save and wait for GitHub Pages to publish.
+4. Under **Build and deployment**, choose:
+   - Source: `Deploy from a branch`
+   - Branch: `main`
+   - Folder: `/root`
+5. Save.
+6. Open the GitHub Pages URL once it is published.
 
-## Data files
+## Data update workflow
 
-The website uses:
+When you have new Annual Report data:
 
-- `data/workbook_data.json` — full data package used by the app.
-- `data/observations.csv`
-- `data/indicators.csv`
-- `data/themes.csv`
-- `data/sources.csv`
-- `data/reports.csv`
-- `data/units.csv`
-- `data/compatibility_rules.csv`
-- `data/chart_presets.csv`
-- `data/method_notes.csv`
-- `data/qa_issues.csv`
+1. Keep the column structure the same as the demo workbook:
+   - year
+   - Indicator
+   - Value Reported
+   - Unit
+   - Source
+   - National Environmental Policy 2018
+   - Thematic Area Alignment
+   - Hex Code
+2. Convert the workbook into `data/environmental_data.json` and `data/environmental_data.csv`.
+3. Replace the existing data files.
+4. Commit the changes to GitHub.
 
-The original structured workbook is preserved in:
-
-- `source_data/EMA_Environmental_Data_Explorer_Structured_Workbook_v0_2.xlsx`
+For this prototype, the included `environmental_data.json` is already generated from the supplied workbook.
 
 ## Notes
 
-This is still a prototype. The Annual Report references currently include placeholders where exact report year, page, section, figure/table and data receipt date need to be filled in.
+The site uses CDN links for Chart.js. For a fully offline or intranet version, vendor the Chart.js file into `assets/vendor/` and update the script tag in `index.html`.
+
